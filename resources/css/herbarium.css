@@ -212,3 +212,4 @@
  .herbarium .record-layout{grid-template-columns:1fr 1fr;gap:20px}
  .herbarium .specimen-card,.herbarium .record-section{break-inside:avoid}
 }
+.herbarium .icon-mask{display:inline-block;background-color:currentColor;-webkit-mask:var(--icon-src) center/contain no-repeat;mask:var(--icon-src) center/contain no-repeat}

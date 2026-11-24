@@ -1,3 +1,7 @@
+@php($designed = ['search', 'pin', 'calendar', 'person', 'leaf', 'arrow-left', 'arrow-right', 'chevron-down', 'download', 'fullscreen', 'plus', 'minus'])
+@if (in_array($icon, $designed, true))
+<span class="icon icon-mask" style="--icon-src: url('{{ asset('icons/'.$icon.'.png') }}')" aria-hidden="true"></span>
+@else
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     @switch($icon)
         @case('search')
@@ -49,3 +53,4 @@
             <path d="M4 12h16m-6-6 6 6-6 6"/>
     @endswitch
 </svg>
+@endif
