@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('public.site')->group(__DIR__.'/public.php');
+require __DIR__.'/public.php';
 
 Route::prefix('admin')->group(function () {
     require __DIR__.'/auth.php';

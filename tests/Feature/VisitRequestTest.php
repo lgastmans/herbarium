@@ -12,7 +12,7 @@ class VisitRequestTest extends TestCase
     {
         parent::setUp();
 
-        config(['herbarium.public_site_enabled' => true, 'herbarium.contact_email' => 'herbarium@example.test']);
+        config(['herbarium.contact_email' => 'herbarium@example.test']);
         Mail::fake();
     }
 
