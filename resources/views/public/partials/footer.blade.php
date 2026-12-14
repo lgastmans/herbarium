@@ -22,10 +22,7 @@
         <div class="container footer-base__inner">
             <p>&copy; {{ now()->year }} Auroville Dry Herbarium</p>
             <nav class="footer-nav" aria-label="Footer navigation">
-                <a href="{{ route('public.home') }}">Home</a>
-                <a href="{{ route('public.explore') }}">Explore</a>
-                <a href="{{ route('public.about') }}">About</a>
-                <a href="{{ route('public.contact') }}">Contact</a>
+                @include('public.partials.nav-links')
             </nav>
         </div>
     </div>

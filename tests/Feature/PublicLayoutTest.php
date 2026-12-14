@@ -15,6 +15,8 @@ class PublicLayoutTest extends TestCase
             $mock->shouldReceive('__invoke')->once()->andReturn(view('public.home', [
                 'featuredCollections' => collect(),
                 'localities' => collect(),
+                'collectors' => collect(),
+                'stats' => ['collections' => 0, 'families' => 0, 'localities' => 0],
             ]));
         });
 

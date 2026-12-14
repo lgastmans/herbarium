@@ -1,0 +1,14 @@
+@media print {
+    .herbarium { background: white; color: #222; font-size: 11pt; }
+    .herbarium .site-nav,
+    .herbarium .filters,
+    .herbarium .image-controls,
+    .herbarium .image-hint,
+    .herbarium .record-navigation,
+    .herbarium .continue-browsing,
+    .herbarium .results-toolbar { display: none; }
+    .herbarium .explore-layout { display: block; }
+    .herbarium .specimen-grid { grid-template-columns: repeat(4, 1fr); }
+    .herbarium .record-layout { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .herbarium .specimen-card, .herbarium .record-section { break-inside: avoid; }
+}

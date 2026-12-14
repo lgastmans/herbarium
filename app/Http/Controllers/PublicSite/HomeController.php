@@ -20,10 +20,7 @@ class HomeController extends Controller
             ->limit(4)
             ->get();
 
-        $collectorIds = $featuredCollections->flatMap(fn ($collection) => [
-            $collection->collector1_id, $collection->collector2_id,
-            $collection->collector3_id, $collection->collector4_id,
-        ])->filter()->unique();
+        $collectorIds = $featuredCollections->flatMap->collectorIds()->unique();
         $collectors = Collector::query()->whereKey($collectorIds)->get()->keyBy('id');
 
         $localities = Place::query()

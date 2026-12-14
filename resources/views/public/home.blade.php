@@ -42,7 +42,6 @@
                             <h3 class="specimen-card__name"><span class="sr-only">Collection {{ $collection->collection_number }}: </span><x-public.botanical-name :name="$collection->genus?->name" /></h3>
                         </a>
                         @php
-                            $collectorIds = collect([$collection->collector1_id, $collection->collector2_id, $collection->collector3_id, $collection->collector4_id])->filter()->unique();
                             $year = $collection->collected_on ? \Carbon\Carbon::parse($collection->collected_on)->format('Y') : null;
                         @endphp
                         <dl class="card-metadata">
@@ -50,7 +49,7 @@
                             <div><dt>@include('public.partials.icon', ['icon' => 'pin'])<span class="sr-only">Location</span></dt><dd>@if ($collection->place?->name)<a href="{{ route('public.explore', ['place' => $collection->place_id]) }}">{{ $collection->place->name }}</a>@else Not recorded @endif</dd></div>
                             <div><dt>@include('public.partials.icon', ['icon' => 'calendar'])<span class="sr-only">Collected</span></dt><dd>@if ($year)<a href="{{ route('public.explore', ['year' => $year]) }}">{{ \Carbon\Carbon::parse($collection->collected_on)->format('d M Y') }}</a>@else Not recorded @endif</dd></div>
                             <div><dt>@include('public.partials.icon', ['icon' => 'person'])<span class="sr-only">Collectors</span></dt><dd>
-                                @php $linked = $collectorIds->filter(fn ($id) => filled($collectors->get($id)?->display_collector)); @endphp
+                                @php $linked = $collection->collectorIds()->filter(fn ($id) => filled($collectors->get($id)?->display_collector)); @endphp
                                 @forelse ($linked as $id)<a href="{{ route('public.explore', ['collector' => $id]) }}">{{ $collectors->get($id)->display_collector }}</a>@if (! $loop->last); @endif @empty Not recorded @endforelse
                             </dd></div>
                         </dl>

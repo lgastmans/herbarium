@@ -1,0 +1,44 @@
+/* Header */
+.herbarium .site-header { border-bottom: 1px solid var(--rule); background: var(--paper); }
+.herbarium .header-inner { position: relative; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.herbarium .brand { font-size: 36px; line-height: 1.15; letter-spacing: -.025em; color: var(--heading); }
+.herbarium .site-nav { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+.herbarium .site-nav a { padding-block: 18px 14px; border-bottom: 2px solid transparent; white-space: nowrap; }
+.herbarium .site-nav a[aria-current="page"] { color: var(--accent); border-color: var(--accent); }
+
+/* Search bar that opens over the header */
+.herbarium .header-search { position: absolute; inset: 0 var(--gutter); z-index: 40; display: flex; align-items: center; gap: 10px; background: var(--paper); }
+.herbarium .header-search .search-field { flex: 1; }
+
+/* Footer */
+.herbarium .site-footer { margin-top: 48px; background: var(--panel); border-top: 1px solid var(--rule-accent); }
+.herbarium .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding-block: 44px 36px; }
+.herbarium .footer-about .brand { display: inline-block; font-size: 28px; }
+.herbarium .footer-about p { font-size: 15px; line-height: 1.6; color: var(--muted); margin-top: 12px; max-width: 360px; }
+.herbarium .footer-heading { font: 13px/1.4 var(--serif); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.herbarium .site-footer address { font-style: normal; line-height: 1.6; }
+.herbarium .footer-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.herbarium .footer-list a { color: var(--accent); overflow-wrap: anywhere; }
+.herbarium .footer-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.herbarium .footer-base { border-top: 1px solid var(--rule); }
+.herbarium .footer-base__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-block: 18px; font-size: 15px; color: var(--muted); }
+.herbarium .footer-nav { display: flex; flex-wrap: wrap; gap: 24px; }
+
+@media (max-width: 1199px) {
+    .herbarium .site-nav { gap: 24px; }
+}
+@media (max-width: 899px) {
+    .herbarium .header-inner { flex-wrap: wrap; gap: 4px; padding-top: 14px; }
+    .herbarium .site-nav { width: 100%; justify-content: space-between; gap: 12px; }
+    .herbarium .site-nav a { padding-block: 12px; }
+    .herbarium .footer-grid { grid-template-columns: 1fr 1fr; }
+    .herbarium .footer-about { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+    .herbarium .brand { font-size: 27px; }
+    .herbarium .site-nav { font-size: 16px; gap: 8px; }
+    .herbarium .header-search { padding-top: 14px; }
+    .herbarium .header-search .button { padding-inline: 14px; }
+    .herbarium .footer-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 32px 24px; }
+    .herbarium .footer-base__inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+}

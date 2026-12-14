@@ -1,3 +1,5 @@
+import './combobox';
+
 // Image viewer for the specimen page. Without JavaScript the sheet is shown at
 // fit width and the image link opens the file, so every control is progressive.
 //

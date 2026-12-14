@@ -1,0 +1,95 @@
+/* Previous / next */
+.herbarium .record-navigation { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 24px 16px; }
+.herbarium .record-navigation a { display: inline-flex; align-items: center; gap: 10px; }
+.herbarium .record-navigation .icon { width: 18px; height: 18px; }
+.herbarium .record-pagination { display: flex; gap: 18px; align-items: center; }
+.herbarium .record-pagination a + a { border-left: 1px solid var(--rule); padding-left: 18px; }
+
+.herbarium .record-layout { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 36px; }
+.herbarium .record-media { position: relative; min-width: 0; }
+.herbarium .record-content { min-width: 0; }
+
+/* Image viewer: hover loupe, side pane, click-and-drag zoom */
+.herbarium .image-frame { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.herbarium .image-viewer__stage { position: relative; max-height: 80vh; overflow: auto; }
+.herbarium .image-viewer__stage img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(80vh - 20px); margin-inline: auto; object-fit: contain; }
+.herbarium .image-viewer__stage[data-viewer-stage] img { transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+.herbarium .image-viewer__stage[data-viewer-stage]:not(.is-zoomed) img { cursor: zoom-in; }
+.herbarium .image-viewer__stage.is-zoomed { overflow: hidden; cursor: grab; touch-action: none; }
+.herbarium .image-viewer__stage.is-zoomed:active { cursor: grabbing; }
+.herbarium .image-viewer__stage.is-zoomed img { max-width: none; max-height: none; will-change: transform; }
+.herbarium .image-lens { position: absolute; pointer-events: none; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.herbarium .image-pane { position: absolute; z-index: 30; pointer-events: none; background: var(--white) no-repeat; border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 12px 32px rgb(0 0 0 / .18); }
+
+/* Controls float on the image so they are always in view */
+.herbarium .image-controls { position: absolute; top: 12px; right: 12px; z-index: 5; display: flex; gap: 8px; }
+.herbarium .image-control { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: rgb(255 255 255 / .92); border: 1px solid var(--rule); border-radius: 3px; color: var(--heading); box-shadow: 0 2px 8px rgb(0 0 0 / .12); backdrop-filter: blur(4px); }
+.herbarium .image-control:hover { border-color: var(--accent); color: var(--accent); }
+.herbarium .image-control[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.herbarium .image-control .icon { width: 20px; height: 20px; color: currentColor; }
+.herbarium .image-hint { position: absolute; left: 12px; bottom: 12px; z-index: 5; margin: 0; padding: 4px 10px; pointer-events: none; font-size: 13px; line-height: 1.4; color: var(--muted); background: rgb(255 255 255 / .85); border-radius: 3px; }
+.herbarium .image-viewer:has(.is-zoomed) .image-hint { display: none; }
+
+.herbarium .image-viewer:fullscreen { display: flex; flex-direction: column; background: var(--paper); }
+.herbarium .image-viewer:fullscreen .image-viewer__stage { flex: 1; max-height: none; }
+.herbarium .image-viewer:fullscreen .image-viewer__stage img { max-height: calc(100vh - 120px); }
+
+/* Thumbnails */
+.herbarium .image-thumbs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 8px 0; }
+.herbarium .image-thumbs a { display: block; }
+.herbarium .image-thumbs a[aria-current="true"] { box-shadow: 0 2px 0 var(--accent); }
+.herbarium .image-thumbs img { width: 48px; height: 64px; object-fit: contain; }
+
+/* Continue browsing */
+.herbarium .continue-browsing { margin-top: 24px; padding: 20px 22px 22px; background: var(--white); border: 1px solid var(--rule); border-radius: 4px; }
+.herbarium .continue-browsing h2 { font-size: 24px; margin-bottom: 16px; }
+.herbarium .related-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.herbarium .related-card { display: block; min-width: 0; font-size: 15px; line-height: 1.3; }
+.herbarium .related-card__image { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; }
+.herbarium .related-card__image .image-unavailable { min-height: 0; padding: 0; font-size: 0; }
+.herbarium .related-card__image .image-unavailable .icon { display: block; width: 28px; height: 32px; }
+.herbarium .related-card > span { display: block; margin-top: 10px; }
+.herbarium .related-card small { display: block; font-size: 13px; line-height: 1.3; color: var(--muted); margin-bottom: 2px; }
+.herbarium .related-card .authorship { display: block; }
+.herbarium .related-card[aria-current="true"] .related-card__image { box-shadow: 0 3px 0 var(--accent); }
+.herbarium .related-card[aria-current="true"] small { color: var(--accent); }
+
+/* Record details */
+.herbarium .record-eyebrow { font-size: 21px; margin-bottom: 12px; }
+.herbarium .record-title { font-size: clamp(34px, 4vw, 54px); line-height: 1.1; margin-bottom: 10px; }
+.herbarium .record-title .authorship { display: block; margin-top: 8px; font-size: 22px; color: var(--text); letter-spacing: 0; }
+.herbarium .vernacular { font-size: 18px; margin-bottom: 24px; }
+.herbarium .record-summary { display: grid; gap: 15px; padding-bottom: 20px; margin-bottom: 10px; }
+.herbarium .summary-row { display: grid; grid-template-columns: 30px 105px minmax(0, 1fr); gap: 16px; align-items: start; }
+.herbarium .summary-row .icon { margin-top: 2px; }
+.herbarium .summary-row dt { color: var(--muted); }
+.herbarium .summary-row dd { overflow-wrap: anywhere; }
+.herbarium .record-section { margin-block: 18px 24px; }
+.herbarium .record-section h2 { display: flex; gap: 18px; align-items: center; font-size: 28px; margin-bottom: 8px; }
+.herbarium .record-section h2::after { content: ""; flex: 1; height: 1px; background: var(--rule-accent); }
+.herbarium .record-fields { display: grid; grid-template-columns: 170px minmax(0, 1fr); column-gap: 16px; row-gap: 3px; font-size: 18px; line-height: 1.3; }
+.herbarium .record-fields dt { color: var(--muted); }
+.herbarium .record-fields dd { overflow-wrap: anywhere; }
+
+@media (hover: none) {
+    .herbarium .image-hint { display: none; }
+}
+@media (max-width: 1199px) {
+    .herbarium .record-layout { gap: 26px; }
+    .herbarium .record-fields { grid-template-columns: 135px minmax(0, 1fr); font-size: 16px; }
+    .herbarium .summary-row { grid-template-columns: 24px 80px minmax(0, 1fr); gap: 10px; font-size: 16px; }
+}
+@media (max-width: 899px) {
+    .herbarium .record-layout { grid-template-columns: 1fr; }
+    .herbarium .record-fields { grid-template-columns: 170px minmax(0, 1fr); font-size: 18px; }
+    .herbarium .summary-row { grid-template-columns: 30px 105px minmax(0, 1fr); font-size: 18px; }
+}
+@media (max-width: 599px) {
+    .herbarium .record-navigation { font-size: 16px; gap: 12px; }
+    .herbarium .record-pagination { gap: 10px; }
+    .herbarium .related-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .herbarium .record-title { font-size: 36px; }
+    .herbarium .vernacular { font-size: 16px; }
+    .herbarium .summary-row { grid-template-columns: 24px 82px minmax(0, 1fr); font-size: 16px; }
+    .herbarium .record-fields { grid-template-columns: 125px minmax(0, 1fr); gap: 6px 12px; font-size: 16px; }
+}

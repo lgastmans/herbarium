@@ -1,0 +1,75 @@
+.herbarium .explore-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding-block: 32px 0; }
+
+/* Filter sidebar */
+.herbarium .filters { padding-right: 26px; border-right: 1px solid var(--rule); }
+.herbarium .filters h2 { font-size: 25px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.herbarium .filter-section { margin-bottom: 28px; }
+.herbarium .filter-section h3 { font-size: 22px; padding-block: 10px; }
+.herbarium .filter-section h3 label { font: inherit; }
+.herbarium .filters .search-field { gap: 8px; padding: 11px 10px; }
+.herbarium .filters .search-field input { font-size: 15px; }
+.herbarium .filters .search-field .icon { width: 18px; height: 18px; }
+.herbarium .filter-group { border-bottom: 1px solid var(--rule); }
+.herbarium .filter-group summary { display: flex; justify-content: space-between; align-items: center; min-height: 48px; font-size: 21px; list-style: none; cursor: pointer; }
+.herbarium .filter-group summary::-webkit-details-marker { display: none; }
+.herbarium .filter-group summary::after { content: ""; width: 8px; height: 8px; margin-right: 10px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); }
+.herbarium .filter-group[open] summary::after { transform: rotate(225deg); }
+.herbarium .filter-options { display: grid; gap: 10px; padding-bottom: 16px; font-size: 16px; }
+.herbarium .clear-filters { background: none; border: 0; padding: 4px 0; font-size: 16px; }
+
+/* Type-ahead filter */
+.herbarium .combobox { position: relative; }
+.herbarium .combobox input[type="text"] { width: 100%; padding: 8px 34px 8px 10px; font-size: 16px; color: var(--text); background-color: var(--white); border: 1px solid var(--rule); border-radius: 3px; }
+.herbarium .combobox input[type="text"]:focus,
+.herbarium .results-toolbar select:focus { border-color: var(--accent); --tw-ring-color: var(--accent); }
+.herbarium .combobox__clear { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 26px; height: 26px; border: 0; border-radius: 3px; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.herbarium .combobox__clear:hover { color: var(--accent); }
+.herbarium .combobox__list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); max-height: 260px; overflow-y: auto; margin: 0; padding: 4px; list-style: none; background: var(--white); border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 8px 24px rgb(0 0 0 / .12); }
+.herbarium .combobox__list li { padding: 8px 10px; border-radius: 2px; font-size: 16px; color: var(--text); cursor: pointer; }
+.herbarium .combobox__list li.is-active { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.herbarium .combobox__list li.is-selected { font-weight: 600; color: var(--accent); }
+
+/* A–Z index */
+.herbarium .alphabet { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: 8px; }
+.herbarium .alphabet a { display: grid; place-items: center; min-height: 32px; font-size: 17px; color: var(--text); }
+.herbarium .alphabet a[aria-current="true"] { background: var(--panel); color: var(--accent); text-decoration: underline; }
+
+/* Results */
+.herbarium .results-heading { border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 24px; }
+.herbarium .results-heading p { font-size: 20px; color: var(--muted); margin-top: 6px; }
+.herbarium .empty-message { padding-block: 40px; color: var(--muted); }
+.herbarium .specimen-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 18px; row-gap: 24px; align-items: start; }
+.herbarium .specimen-grid .specimen-card__name { font-size: 18px; line-height: 1.2; margin-top: 8px; overflow-wrap: normal; hyphens: none; }
+.herbarium .results-toolbar { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-block: 26px 18px; font-size: 16px; }
+.herbarium .results-toolbar select { min-height: 40px; padding: 8px 32px 8px 10px; font-size: 16px; color: var(--text); background: transparent; border: 1px solid var(--rule); border-radius: 3px; }
+
+/* Pagination */
+.herbarium .catalogue-pagination { margin-top: 24px; }
+.herbarium .pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 8px; font-size: 16px; }
+.herbarium .pagination > * { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 6px 12px; border: 1px solid transparent; border-radius: 3px; background: none; }
+.herbarium .pagination button:hover { border-color: var(--rule); color: var(--accent); }
+.herbarium .pagination [aria-current="page"] { border-color: var(--accent); color: var(--accent); }
+.herbarium .pagination [aria-disabled="true"] { color: var(--muted); opacity: .5; }
+
+@media (max-width: 1199px) {
+    .herbarium .explore-layout { grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
+    .herbarium .specimen-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 14px; }
+    .herbarium .specimen-grid .specimen-card__name { font-size: 16px; }
+}
+@media (max-width: 899px) {
+    .herbarium .explore-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
+    .herbarium .filters { padding-right: 16px; }
+    .herbarium .specimen-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+    .herbarium .explore-layout { grid-template-columns: 1fr; padding-top: 22px; }
+    .herbarium .filters { border-right: 0; border-bottom: 1px solid var(--rule); padding: 0 0 16px; }
+    .herbarium .filter-section { margin-bottom: 18px; }
+    .herbarium .alphabet { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+    .herbarium .alphabet a { min-height: 36px; }
+    .herbarium .specimen-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; }
+    .herbarium .specimen-grid .specimen-card__name { font-size: 16px; overflow-wrap: anywhere; }
+}
+@media (max-width: 379px) {
+    .herbarium .specimen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -12,10 +12,14 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
 
 class Herbarium extends Model
 {
     use HasFactory;
+
+    /** A record can name up to four collectors. */
+    public const COLLECTOR_COLUMNS = ['collector1_id', 'collector2_id', 'collector3_id', 'collector4_id'];
 
     protected $table = 'herbarium';
 
@@ -37,6 +41,16 @@ class Herbarium extends Model
     public function scopeOnePerCollection(Builder $query): Builder
     {
         return $query->whereIn('herbarium.id', static::firstRecordIds());
+    }
+
+    /**
+     * Ids of the collectors named on this record, in order and without repeats.
+     *
+     * @return Collection<int, int>
+     */
+    public function collectorIds(): Collection
+    {
+        return collect(self::COLLECTOR_COLUMNS)->map(fn (string $column) => $this->{$column})->filter()->unique()->values();
     }
 
     public function images(): HasMany

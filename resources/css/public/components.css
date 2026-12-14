@@ -1,0 +1,46 @@
+/* Icons */
+.herbarium .icon { width: 24px; height: 24px; flex: none; object-fit: contain; color: var(--heading); }
+.herbarium svg.icon { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.herbarium .icon-mask { display: inline-block; background-color: currentColor; -webkit-mask: var(--icon-src) center / contain no-repeat; mask: var(--icon-src) center / contain no-repeat; }
+
+/* Buttons and links */
+.herbarium .icon-button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background: none; border: 0; padding: 10px; }
+.herbarium .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; border: 1px solid var(--rule); border-radius: 3px; padding: 8px 18px; background: var(--white); }
+.herbarium .button--primary { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.herbarium .button--primary:hover { color: var(--white); filter: brightness(1.1); }
+.herbarium .text-link { color: var(--accent); display: inline-flex; align-items: center; gap: 12px; }
+
+/* Search fields */
+.herbarium .search-form { display: flex; gap: 10px; align-items: stretch; }
+.herbarium .search-field { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; border: 1px solid var(--rule); border-radius: 4px; background: var(--field); padding: 10px 12px; }
+.herbarium .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 16px; }
+.herbarium .search-field:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.herbarium .header-search .search-field input,
+.herbarium .filters .search-field input { border: 0; box-shadow: none; padding: 0; background: transparent; }
+.herbarium .search-field input::placeholder,
+.herbarium .filter-options input::placeholder { color: var(--muted); opacity: 1; }
+
+/* Section headings with a trailing rule */
+.herbarium .section-title { display: flex; align-items: center; gap: 24px; margin-bottom: 20px; }
+.herbarium .section-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.herbarium .section-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+.herbarium .section-header .section-title { flex: 1; margin-bottom: 0; }
+.herbarium .section-header .text-link { white-space: nowrap; line-height: 1.12; }
+
+/* Botanical names */
+.herbarium .scientific-name { font-style: italic; }
+.herbarium .authorship { font-style: normal; }
+
+/* Specimen cards. Plant photos sit directly on the page, with no panel or frame. */
+.herbarium .specimen-card { min-width: 0; }
+.herbarium .specimen-card > a { display: block; }
+.herbarium .specimen-card__image { width: 100%; aspect-ratio: 3 / 4; }
+.herbarium .specimen-card__name { font-size: 18px; line-height: 1.35; margin-top: 10px; overflow-wrap: anywhere; color: var(--heading); }
+.herbarium .collection-photo { width: 100%; height: 100%; object-fit: contain; }
+.herbarium .image-unavailable { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; min-height: 120px; padding: 12px; color: var(--muted); background: var(--panel); text-align: center; font-size: 14px; }
+.herbarium .image-unavailable .icon { width: 32px; height: 38px; opacity: .5; }
+
+@media (max-width: 599px) {
+    .herbarium .section-header { flex-wrap: wrap; }
+    .herbarium .section-header .section-title { flex-basis: 100%; }
+}

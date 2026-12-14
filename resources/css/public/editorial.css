@@ -1,0 +1,70 @@
+/* About and Contact */
+/* Body copy is set in the sans face on these pages, headings stay serif. */
+.herbarium .editorial p, .herbarium .editorial dt, .herbarium .editorial input, .herbarium .editorial textarea { font-family: var(--sans); }
+.herbarium .editorial h1 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.08; }
+.herbarium .editorial h2 { font-size: clamp(28px, 2.6vw, 38px); }
+.herbarium .editorial section { scroll-margin-top: 24px; }
+
+.herbarium .media-split { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.herbarium .media-split--photo-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.herbarium .media-split--photo-first .media-split__photo { order: -1; }
+.herbarium .media-split__copy { max-width: 680px; }
+.herbarium .media-split__copy p { line-height: 1.7; }
+.herbarium .media-split__copy p + p { margin-top: 18px; }
+.herbarium .media-split__copy .text-link { margin-top: 22px; }
+.herbarium .media-split__photo { width: 100%; max-width: 420px; aspect-ratio: 4 / 5; object-fit: cover; justify-self: end; }
+.herbarium .media-split--photo-first .media-split__photo { justify-self: start; }
+
+.herbarium .about-hero { background: var(--panel); padding-block: 40px; }
+.herbarium .about-hero p { margin-top: 10px; color: var(--muted); }
+.herbarium .about-section { padding-block: 40px; }
+.herbarium .about-section .section-title { margin-bottom: 32px; }
+.herbarium .about-band { background: var(--panel); }
+.herbarium .about-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; background: var(--panel); padding: 24px 40px; }
+.herbarium .about-figures > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.herbarium .about-figures dt { font-size: 15px; color: var(--muted); }
+.herbarium .about-figures dd { margin: 0; font-size: 30px; color: var(--heading); }
+.herbarium .about-involved { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 48px; border-top: 1px solid var(--rule); padding-top: 28px; margin-top: 16px; }
+.herbarium .about-involved .text-link { text-decoration: underline; }
+
+.herbarium .contact-intro { padding-block: 44px 32px; border-bottom: 1px solid var(--rule-accent); }
+.herbarium .contact-intro p { margin-top: 10px; font-size: 21px; }
+.herbarium .contact-block { padding-block: 40px; }
+.herbarium .contact-block h2 { margin-bottom: 20px; }
+.herbarium .contact-block .button { margin-top: 26px; }
+.herbarium .visiting-hours { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; background: var(--panel); border-radius: 6px; padding: 32px; }
+.herbarium .visiting-hours__time { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+.herbarium .visiting-hours__time .icon { width: 44px; height: 44px; color: var(--accent); }
+.herbarium .visiting-hours__time strong { display: block; margin-top: 8px; font: 400 24px/1.3 var(--serif); color: var(--heading); }
+.herbarium .visiting-hours__access { border-left: 1px solid var(--rule-accent); padding-left: 32px; align-self: center; }
+.herbarium .visiting-hours__access p { margin-top: 10px; }
+.herbarium .visit-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 32px; align-items: start; padding-top: 40px; }
+.herbarium .visit-layout h2 { margin-bottom: 14px; }
+.herbarium .visit-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; margin-block: 24px 14px; }
+.herbarium .visit-form__field { min-width: 0; }
+.herbarium .visit-form__field--wide { grid-column: 1 / -1; }
+.herbarium .visit-form label { display: block; font-size: 16px; margin-bottom: 4px; }
+.herbarium .visit-form input, .herbarium .visit-form textarea { width: 100%; min-width: 0; background: var(--white); border: 1px solid var(--rule); border-radius: 3px; padding: 9px 12px; font-size: 16px; }
+.herbarium .visit-form input:focus, .herbarium .visit-form textarea:focus { border-color: var(--accent); --tw-ring-color: var(--accent); }
+.herbarium .visit-form [aria-invalid="true"] { border-color: var(--error); }
+.herbarium .visit-form__error { margin-top: 4px; font-size: 14px; color: var(--error); }
+.herbarium .visit-message { margin-top: 20px; padding: 14px 18px; background: var(--panel); border-left: 3px solid var(--accent); }
+.herbarium .visit-message--error { border-left-color: var(--error); }
+.herbarium .contact-panel { background: var(--panel); border-radius: 6px; padding: 24px; }
+.herbarium .contact-panel h2 { padding-bottom: 16px; border-bottom: 1px solid var(--rule-accent); }
+.herbarium .contact-panel__email { display: flex; align-items: center; gap: 14px; margin-block: 10px 16px; font-size: 21px; color: var(--heading); overflow-wrap: anywhere; }
+.herbarium .contact-panel__email .icon { width: 30px; height: 30px; color: var(--accent); }
+.herbarium .contact-panel__email span { min-width: 0; }
+.herbarium .contact-panel__note { margin-top: 20px; padding: 16px; background: var(--tint); border-radius: 4px; }
+.herbarium .contact-panel__note em { font-family: var(--serif); color: var(--heading); }
+
+@media (max-width: 899px) {
+    .herbarium .media-split, .herbarium .visiting-hours, .herbarium .visit-layout { grid-template-columns: 1fr; }
+    .herbarium .media-split__photo, .herbarium .media-split--photo-first .media-split__photo { order: 0; justify-self: start; }
+    .herbarium .visiting-hours__access { border-left: 0; border-top: 1px solid var(--rule-accent); padding: 24px 0 0; }
+}
+@media (max-width: 599px) {
+    .herbarium .about-figures, .herbarium .visit-form { grid-template-columns: 1fr; }
+    .herbarium .about-figures { padding: 24px; }
+    .herbarium .visiting-hours { padding: 24px 20px; }
+}

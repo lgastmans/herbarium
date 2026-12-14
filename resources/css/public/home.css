@@ -1,0 +1,66 @@
+/* Hero */
+.herbarium .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center; background: var(--panel); padding: 24px 28px 24px 44px; margin-block: 24px 36px; }
+.herbarium .hero h1 { max-width: 660px; font-size: clamp(36px, 4.2vw, 64px); line-height: 1.02; }
+.herbarium .hero-copy > p { font-size: 18px; line-height: 1.5; color: var(--muted); margin-block: 22px 28px; max-width: 610px; }
+.herbarium .hero-browse a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.herbarium .hero-specimen { min-width: 0; }
+.herbarium .hero-image { width: 100%; height: 100%; max-height: 580px; aspect-ratio: 3 / 4; object-fit: contain; }
+
+/* Totals */
+.herbarium .stats-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-block: 0 12px; }
+.herbarium .stats-strip > div { display: flex; flex-direction: column-reverse; align-items: center; padding: 26px 12px; text-align: center; background: var(--white); border-radius: 4px; }
+.herbarium .stats-strip dd { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; color: var(--heading); font-variant-numeric: lining-nums; }
+.herbarium .stats-strip dt { font-size: 14px; line-height: 1.4; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-top: 6px; }
+
+/* Featured collections */
+.herbarium .home-section { margin-block: 36px 48px; }
+.herbarium .featured-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.herbarium .card-metadata { display: grid; gap: 5px; margin-top: 10px; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.herbarium .card-metadata > div { display: flex; align-items: flex-start; gap: 8px; }
+.herbarium .card-metadata dt { flex-shrink: 0; }
+.herbarium .card-metadata dd { min-width: 0; overflow-wrap: anywhere; }
+.herbarium .card-metadata .icon { width: 16px; height: 18px; }
+.herbarium .card-metadata a { color: var(--accent); }
+.herbarium .card-metadata a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Ways into the collection */
+.herbarium .discovery-band { background: var(--panel); padding-block: 36px; }
+.herbarium .discovery-band p, .herbarium .localities-intro { font-size: 18px; line-height: 1.5; color: var(--muted); margin-top: 8px; }
+.herbarium .discovery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 26px; }
+.herbarium .discovery-card { display: flex; align-items: center; gap: 20px; min-width: 0; padding: 24px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); }
+.herbarium .discovery-card > .icon { width: 50px; height: 60px; }
+.herbarium .discovery-card p { font-size: 15px; margin-top: 6px; }
+.herbarium .discovery-card .arrow { margin-left: auto; color: var(--accent); }
+
+/* Localities */
+.herbarium .section-header + .localities-intro { margin-top: -8px; margin-bottom: 4px; }
+.herbarium .locality-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 22px; }
+.herbarium .locality-card { padding: 6px; border: 1px solid var(--rule); border-radius: 3px; transition: border-color .15s; }
+.herbarium .locality-card:hover, .herbarium .locality-card:focus-visible { border-color: var(--accent); }
+.herbarium .locality-visual { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 1; background: var(--panel); }
+.herbarium .locality-visual .icon { width: 42px; height: 48px; opacity: .55; }
+.herbarium .locality-card__caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 8px; font-size: 22px; color: var(--heading); }
+.herbarium .locality-card__caption small { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+
+@media (max-width: 1199px) {
+    .herbarium .discovery-card { gap: 12px; padding: 16px; }
+}
+@media (max-width: 899px) {
+    .herbarium .hero { grid-template-columns: 1.2fr 1fr; gap: 24px; padding: 24px; }
+    .herbarium .hero-copy > p { font-size: 16px; }
+    .herbarium .hero .search-form { flex-wrap: wrap; }
+    .herbarium .hero .search-field { flex-basis: 100%; }
+    .herbarium .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .herbarium .discovery-grid { grid-template-columns: 1fr; }
+    .herbarium .locality-grid { gap: 14px; }
+    .herbarium .locality-card__caption { font-size: 18px; }
+}
+@media (max-width: 599px) {
+    .herbarium .hero { grid-template-columns: 1fr; padding: 24px 20px; }
+    .herbarium .hero h1 { font-size: 38px; }
+    .herbarium .hero-image { max-height: 420px; }
+    .herbarium .stats-strip > div { padding: 16px 4px; }
+    .herbarium .stats-strip dt { font-size: 12px; }
+    .herbarium .featured-grid { gap: 24px 14px; }
+    .herbarium .locality-grid { grid-template-columns: 1fr; }
+}

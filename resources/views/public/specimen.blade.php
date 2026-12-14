@@ -1,52 +1,8 @@
 @extends('public.layouts.app')
 
 @php
-    $dateFormat = fn ($date) => $date ? \Carbon\Carbon::parse($date)->format('d M Y') : null;
     $image = $images->first();
     $name = $specimen->genus?->name ?: 'Botanical name not recorded';
-    // A value counts as "nothing" when blank or a known import placeholder (e.g. "name1", "-", "N/A").
-    $placeholders = ['name1', '-', '--', 'n/a', 'na', 'nil', 'null'];
-    $present = fn ($value) => is_scalar($value) && filled($value) && ! in_array(strtolower(trim((string) $value)), $placeholders, true);
-    $fields = fn (array $rows) => array_filter($rows, $present);
-    // Link to the Explore page with the matching filter applied.
-    $explore = fn (string $filter, $value) => route('public.explore', [$filter => $value]);
-    $year = $specimen->collected_on ? \Carbon\Carbon::parse($specimen->collected_on)->format('Y') : null;
-    $links = [
-        'Place' => $specimen->place_id ? $explore('place', $specimen->place_id) : null,
-        'District' => $specimen->district_id && $present($specimen->district?->name) ? $explore('district', $specimen->district_id) : null,
-    ];
-
-    $details = $fields([
-        'Collection number' => $specimen->collection_number,
-        'Accession number' => $specimen->herbarium_number,
-        'Herbarium' => 'AURO',
-        'Habit' => $specimen->habit,
-        'Micro habitat' => $specimen->micro_habitat,
-        'Forest type' => $specimen->forest,
-        'Frequency' => $specimen->frequency,
-        'Phenology' => $specimen->phenology,
-    ]);
-    $location = $fields([
-        'Place' => $specimen->place?->name,
-        'Taluk' => $specimen->taluk?->name,
-        'District' => $specimen->district?->name,
-        'State' => $specimen->state?->name,
-        'Latitude' => $specimen->latitude,
-        'Longitude' => $specimen->longitude,
-        'Altitude' => $specimen->altitude,
-    ]);
-    $description = $fields([
-        'Description' => $specimen->description,
-        'Leaf' => $specimen->leaf,
-        'Flower' => $specimen->flower,
-        'Fruit' => $specimen->fruit,
-        'Seeds' => $specimen->seeds,
-    ]);
-    $observations = $fields([
-        'Association' => $specimen->association,
-        'Notes' => $specimen->notes,
-    ]);
-    $sections = ['Collection details' => $details, 'Location' => $location, 'Description' => $description, 'Field observations' => $observations];
 @endphp
 
 @section('title', strip_tags($name).' · Collection '.$specimen->collection_number)
@@ -83,14 +39,12 @@
                             <p class="image-hint" aria-hidden="true">Hover to magnify · click to zoom and drag</p>
                         @endif
                     </div>
-                    @if ($image)
-                        @if ($images->count() > 1)
-                            <ul class="image-thumbs" aria-label="Images of this collection">
-                                @foreach ($images as $thumb)
-                                    <li><a href="{{ $thumb->url }}" data-viewer-thumb @if ($loop->first) aria-current="true" @endif><img src="{{ $thumb->url }}" alt="Image {{ $loop->iteration }} of {{ $images->count() }}" loading="lazy" width="60" height="80"></a></li>
-                                @endforeach
-                            </ul>
-                        @endif
+                    @if ($images->count() > 1)
+                        <ul class="image-thumbs" aria-label="Images of this collection">
+                            @foreach ($images as $thumb)
+                                <li><a href="{{ $thumb->url }}" data-viewer-thumb @if ($loop->first) aria-current="true" @endif><img src="{{ $thumb->url }}" alt="Image {{ $loop->iteration }} of {{ $images->count() }}" loading="lazy" width="60" height="80"></a></li>
+                            @endforeach
+                        </ul>
                     @endif
                 </div>
 
@@ -110,50 +64,35 @@
             <article class="record-content">
                 <p class="record-eyebrow">Collection {{ $specimen->collection_number }}</p>
                 <h1 class="record-title"><x-public.botanical-name :name="$specimen->genus?->name" /></h1>
-                @if ($present($specimen->vernacular_name))
-                    <p class="vernacular">{{ $specimen->vernacular_name }}</p>
+                @if ($vernacular)
+                    <p class="vernacular">{{ $vernacular }}</p>
                 @endif
 
                 <dl class="record-summary">
-                    @foreach ([
-                        ['leaf', 'Family', $specimen->family?->family, $specimen->family_id ? $explore('family', $specimen->family_id) : null],
-                        ['pin', 'Location', $specimen->place?->name, $links['Place']],
-                        ['calendar', 'Collected', $dateFormat($specimen->collected_on), $year ? $explore('year', $year) : null],
-                        ['person', 'Collectors', $collectors, null],
-                    ] as [$icon, $label, $value, $href])
-                        @if (is_countable($value) ? count($value) > 0 : $present($value))
-                            <div class="summary-row">@include('public.partials.icon', ['icon' => $icon])<dt>{{ $label }}</dt><dd>
-                                @if ($label === 'Collectors')
-                                    @foreach ($value as $id => $collectorName)
-                                        <a class="text-link" href="{{ $explore('collector', $id) }}">{{ $collectorName }}</a>@if (! $loop->last); @endif
-                                    @endforeach
-                                @elseif ($href)
-                                    <a class="text-link" href="{{ $href }}">{{ $value }}</a>
-                                @else
-                                    {{ $value }}
-                                @endif
-                            </dd></div>
-                        @endif
+                    @foreach ($summary as $row)
+                        <div class="summary-row">@include('public.partials.icon', ['icon' => $row['icon']])<dt>{{ $row['label'] }}</dt><dd>
+                            @foreach ($row['values'] as $value)
+                                @if ($value['url'])<a class="text-link" href="{{ $value['url'] }}">{{ $value['text'] }}</a>@else{{ $value['text'] }}@endif{{ $loop->last ? '' : ';' }}
+                            @endforeach
+                        </dd></div>
                     @endforeach
                 </dl>
 
                 @foreach ($sections as $title => $rows)
-                    @if ($rows)
-                        <section class="record-section" aria-labelledby="section-{{ \Illuminate\Support\Str::slug($title) }}">
-                            <h2 id="section-{{ \Illuminate\Support\Str::slug($title) }}">{{ $title }}</h2>
-                            <dl class="record-fields">
-                                @foreach ($rows as $label => $value)
-                                    <dt>{{ $label }}</dt><dd>
-                                        @if (! empty($links[$label]) && $title === 'Location')
-                                            <a class="text-link" href="{{ $links[$label] }}">{{ $value }}</a>
-                                        @else
-                                            {!! nl2br(e($value)) !!}
-                                        @endif
-                                    </dd>
-                                @endforeach
-                            </dl>
-                        </section>
-                    @endif
+                    <section class="record-section" aria-labelledby="section-{{ \Illuminate\Support\Str::slug($title) }}">
+                        <h2 id="section-{{ \Illuminate\Support\Str::slug($title) }}">{{ $title }}</h2>
+                        <dl class="record-fields">
+                            @foreach ($rows as $label => $value)
+                                <dt>{{ $label }}</dt><dd>
+                                    @if ($value['url'])
+                                        <a class="text-link" href="{{ $value['url'] }}">{{ $value['text'] }}</a>
+                                    @else
+                                        {!! nl2br(e($value['text'])) !!}
+                                    @endif
+                                </dd>
+                            @endforeach
+                        </dl>
+                    </section>
                 @endforeach
             </article>
         </div>

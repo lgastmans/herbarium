@@ -109,7 +109,7 @@ class Catalogue extends Component
             ->when(ctype_digit($this->district), fn ($query) => $query->where('herbarium.district_id', $this->district))
             ->when(ctype_digit($this->place), fn ($query) => $query->where('herbarium.place_id', $this->place))
             ->when(ctype_digit($this->collector), fn ($query) => $query->where(function ($query) {
-                foreach (['collector1_id', 'collector2_id', 'collector3_id', 'collector4_id'] as $column) {
+                foreach (Herbarium::COLLECTOR_COLUMNS as $column) {
                     $query->orWhere('herbarium.'.$column, $this->collector);
                 }
             }))
@@ -151,7 +151,7 @@ class Catalogue extends Component
                 ->orWhereHas('place', fn ($query) => $query->where('name', 'like', $like));
 
             if ($collectorIds->isNotEmpty()) {
-                foreach (['collector1_id', 'collector2_id', 'collector3_id', 'collector4_id'] as $column) {
+                foreach (Herbarium::COLLECTOR_COLUMNS as $column) {
                     $query->orWhereIn('herbarium.'.$column, $collectorIds);
                 }
             }
@@ -163,8 +163,7 @@ class Catalogue extends Component
     {
         $used = fn (string $column) => Herbarium::query()->whereNotNull($column)->select($column)->distinct();
 
-        $collectorColumns = ['collector1_id', 'collector2_id', 'collector3_id', 'collector4_id'];
-        $collectorIds = collect($collectorColumns)
+        $collectorIds = collect(Herbarium::COLLECTOR_COLUMNS)
             ->flatMap(fn ($column) => $used($column)->pluck($column))->unique();
 
         return [
