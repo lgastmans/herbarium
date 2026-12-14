@@ -29,7 +29,7 @@ class PublicLayoutTest extends TestCase
 
     public function test_editorial_pages_are_public_and_identify_the_active_navigation_item(): void
     {
-        foreach (['about' => 'Plants, places', 'contact' => 'Connect with'] as $page => $heading) {
+        foreach (['about' => 'About the herbarium', 'contact' => 'Contact the herbarium'] as $page => $heading) {
             $this->get('/'.$page)
                 ->assertOk()
                 ->assertSee($heading)

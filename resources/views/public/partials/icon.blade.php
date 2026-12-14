@@ -4,6 +4,12 @@
 @else
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     @switch($icon)
+        @case('clock')
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/>
+            @break
+        @case('mail')
+            <rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/>
+            @break
         @case('search')
             <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/>
             @break
